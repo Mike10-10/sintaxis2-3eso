@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOSARIO DE SINTAXIS — 2º y 3º ESO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0e0e10;
+    --card: #16161a;
+    --card2: #1c1c22;
+    --border: #2a2a35;
+    --accent: #f0c14b;
+    --accent2: #e05c5c;
+    --accent3: #5cc8e0;
+    --accent4: #7cdb7c;
+    --accent5: #b07ce0;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --tag-bg: #252530;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    background: radial-gradient(ellipse at 60% 40%, #1a1a2e 0%, #0e0e10 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 40px,
+      rgba(240,193,75,0.03) 40px, rgba(240,193,75,0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 40px,
+      rgba(240,193,75,0.03) 40px, rgba(240,193,75,0.03) 41px
+    );
+  }
+  .cover-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    border: 1px solid var(--accent);
+    padding: 6px 18px;
+    position: relative; z-index:1;
+  }
+  .cover h1 {
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    position: relative; z-index:1;
+    margin-bottom: 16px;
+  }
+  .cover h1 span { color: var(--accent); }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--muted);
+    position: relative; z-index:1;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .cover-toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    max-width: 800px;
+    width: 100%;
+    position: relative; z-index:1;
+  }
+  .cover-toc-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: left;
+  }
+  .cover-toc-item .num {
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    font-size: 11px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page { max-width: 980px; margin: 0 auto; padding: 60px 32px; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .section-header h2 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .section-header p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-yellow { background: rgba(240,193,75,0.15); color: var(--accent); }
+  .badge-red    { background: rgba(224,92,92,0.15);  color: var(--accent2); }
+  .badge-blue   { background: rgba(92,200,224,0.15); color: var(--accent3); }
+  .badge-green  { background: rgba(124,219,124,0.15); color: var(--accent4); }
+  .badge-purple { background: rgba(176,124,224,0.15); color: var(--accent5); }
+
+  /* ─── DEFINITION BOX ─── */
+  .def-box {
+    background: var(--tag-bg);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .def-box.blue  { border-color: var(--accent3); }
+  .def-box.red   { border-color: var(--accent2); }
+  .def-box.green { border-color: var(--accent4); }
+  .def-box.purple{ border-color: var(--accent5); }
+
+  /* ─── EXAMPLE BOX ─── */
+  .example {
+    background: #0a0a0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .example .label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .hl-yellow { color: var(--accent); font-weight: 700; }
+  .hl-red    { color: var(--accent2); font-weight: 700; }
+  .hl-blue   { color: var(--accent3); font-weight: 700; }
+  .hl-green  { color: var(--accent4); font-weight: 700; }
+  .hl-purple { color: var(--accent5); font-weight: 700; }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+  @media(max-width:700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .mini-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .mini-card p, .mini-card li { font-size: 13px; color: #c0c0d8; line-height: 1.6; }
+  .mini-card ul { padding-left: 16px; }
+
+  /* ─── TAGS (pregunta clave) ─── */
+  .pregunta {
+    display: inline-block;
+    background: rgba(240,193,75,0.1);
+    border: 1px solid rgba(240,193,75,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 4px 4px 4px 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ─── ÁRBOL SINTÁCTICO simple ─── */
+  .tree {
+    background: #0a0a0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 12px 0;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+  }
+
+  /* ─── ALERT ─── */
+  .alert {
+    background: rgba(224,92,92,0.08);
+    border: 1px solid rgba(224,92,92,0.3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: #f0c0c0;
+  }
+  .alert::before { content: '⚠ '; font-weight: 700; }
+
+  .tip {
+    background: rgba(124,219,124,0.07);
+    border: 1px solid rgba(124,219,124,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: #b0f0b0;
+  }
+  .tip::before { content: '✓ '; font-weight: 700; }
+
+  /* ─── BIG TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  th {
+    background: var(--card2);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ─── SEPARADOR ─── */
+  .sep {
+    height: 1px;
+    background: var(--border);
+    margin: 60px 0;
+  }
+
+  /* ─── PASO A PASO ─── */
+  .steps { counter-reset: step; margin: 16px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    counter-increment: step;
+    min-width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: #0e0e10;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .step-num::before { content: counter(step); }
+  .step-body { padding-top: 6px; }
+  .step-body strong { display: block; margin-bottom: 4px; font-size: 15px; }
+  .step-body p { color: #b0b0c8; font-size: 13px; }
+
+  /* ─── ANALYSIS BOX ─── */
+  .analysis {
+    background: #0a0a0e;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .analysis .frase {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .analysis-table { width: 100%; }
+  .analysis-table td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+  .analysis-table .word { font-weight: 700; font-size: 14px; }
+  .analysis-table .func { color: var(--accent); }
+  .analysis-table .morph { color: var(--accent3); }
+
+  /* ─── PAGE BREAK ─── */
+  .pagebreak { page-break-before: always; }
+
+  h3 { font-size: 18px; font-weight: 700; margin: 24px 0 12px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; font-size: 14px; color: #c0c0d8; }
+
+  .big-letter {
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(240,193,75,0.08);
+    line-height: 1;
+    float: left;
+    margin-right: 8px;
+    margin-top: -10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ COVER ════════════════ -->
+<div class="cover">
+  <div class="cover-label">2º – 3º ESO · Lengua y Literatura</div>
+  <h1>EL GLOSARIO<br><span>DE LA ETERNIDAD</span><br>DE SINTAXIS</h1>
+  <p class="cover-sub">Todo lo que necesitas saber: teoría, ejemplos, trucos de examen y análisis paso a paso. De cero a 7-8 en dos días.</p>
+  <div class="cover-toc">
+    <div class="cover-toc-item"><span class="num">01</span>Los Sintagmas</div>
+    <div class="cover-toc-item"><span class="num">02</span>El Sujeto</div>
+    <div class="cover-toc-item"><span class="num">03</span>El Predicado</div>
+    <div class="cover-toc-item"><span class="num">04</span>Complementos</div>
+    <div class="cover-toc-item"><span class="num">05</span>Tipos de Oraciones</div>
+    <div class="cover-toc-item"><span class="num">06</span>Voz Activa y Pasiva</div>
+    <div class="cover-toc-item"><span class="num">07</span>Impersonales</div>
+    <div class="cover-toc-item"><span class="num">08</span>Los 7 valores del SE</div>
+    <div class="cover-toc-item"><span class="num">09</span>Perífrasis Verbales</div>
+    <div class="cover-toc-item"><span class="num">10</span>Método Examen</div>
+  </div>
+</div>
+
+<!-- ════════════════ 01 — SINTAGMAS ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 01 —</span>
+    <h2>LOS SINTAGMAS</h2>
+    <p>La unidad básica de análisis. Toda oración se divide en sintagmas.</p>
+  </div>
+
+  <div class="def-box">
+    Un <strong>sintagma</strong> es un grupo de palabras que funciona como una unidad dentro de la oración. Toda palabra o grupo de palabras que cumple una función = un sintagma. El sintagma siempre tiene un <strong>NÚCLEO</strong> (la palabra más importante, sin la cual el sintagma no existe).
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-yellow">SN</span> Sintagma Nominal</div>
+      <p style="font-size:13px;color:#b0b0c8;">Núcleo = <strong>SUSTANTIVO</strong> (o pronombre). Puede llevar determinantes y adjetivos.</p>
+      <div class="example">
+        <span class="label">Estructura</span>
+        (Det) + (Adj) + <span class="hl-yellow">SUST</span> + (Adj) + (SPrep)
+      </div>
+      <div class="example">
+        <span class="label">Ejemplos</span>
+        <span class="hl-yellow">El perro</span> grande<br>
+        <span class="hl-yellow">Esa chica</span> de pelo rizado<br>
+        <span class="hl-yellow">Los libros</span> de matemáticas
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">SV</span> Sintagma Verbal</div>
+      <p style="font-size:13px;color:#b0b0c8;">Núcleo = <strong>VERBO</strong>. Es el predicado de la oración.</p>
+      <div class="example">
+        <span class="label">Estructura</span>
+        <span class="hl-blue">VERBO</span> + (complementos)
+      </div>
+      <div class="example">
+        <span class="label">Ejemplos</span>
+        <span class="hl-blue">come</span> una manzana<br>
+        <span class="hl-blue">llegó</span> tarde al colegio<br>
+        <span class="hl-blue">es</span> muy inteligente
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-green">SAdj</span> Sintagma Adjetival</div>
+      <p style="font-size:13px;color:#b0b0c8;">Núcleo = <strong>ADJETIVO</strong>. Puede llevar adverbios que lo modifican.</p>
+      <div class="example">
+        <span class="label">Ejemplos</span>
+        muy <span class="hl-green">cansado</span><br>
+        bastante <span class="hl-green">feliz</span><br>
+        <span class="hl-green">orgullosa</span> de su trabajo
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-red">SPrep</span> Sintagma Preposicional</div>
+      <p style="font-size:13px;color:#b0b0c8;">= <strong>PREPOSICIÓN + SN</strong>. La preposición es el enlace, el núcleo es el SN.</p>
+      <div class="example">
+        <span class="label">Estructura</span>
+        <span class="hl-red">PREP</span> + SN
+      </div>
+      <div class="example">
+        <span class="label">Ejemplos</span>
+        <span class="hl-red">de</span> la tienda<br>
+        <span class="hl-red">con</span> mucho cuidado<br>
+        <span class="hl-red">en</span> el parque
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-purple">SAdv</span> Sintagma Adverbial</div>
+      <p style="font-size:13px;color:#b0b0c8;">Núcleo = <strong>ADVERBIO</strong>. Puede llevar otro adverbio que lo intensifique.</p>
+      <div class="example">
+        <span class="label">Ejemplos</span>
+        muy <span class="hl-purple">rápidamente</span><br>
+        bastante <span class="hl-purple">lejos</span><br>
+        <span class="hl-purple">aquí</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">La pregunta clave para identificar el núcleo: ¿cuál es la palabra más importante? Si quitaras todas las demás, ¿cuál no puede faltar? Esa es el núcleo.</div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 02 — EL SUJETO ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 02 —</span>
+    <h2>EL SUJETO</h2>
+    <p>Quién realiza (o recibe) la acción del verbo.</p>
+  </div>
+
+  <div class="def-box">
+    El <strong>sujeto</strong> es el sintagma nominal (SN) que concuerda en número y persona con el verbo. Para encontrarlo: cambia el número del verbo (singular→plural o viceversa). Lo que también cambie = el sujeto.
+  </div>
+
+  <div class="example" style="font-size:16px;font-weight:700;text-align:center;padding:20px;">
+    <span class="label">Truco infalible</span>
+    "<span class="hl-yellow">El chico</span> come pizza" → "<span class="hl-yellow">Los chicos</span> comen pizza"<br>
+    <span style="color:var(--muted); font-size:12px;">Lo que cambió al cambiar el verbo = SUJETO</span>
+  </div>
+
+  <h3>Tipos de sujeto</h3>
+
+  <div class="card">
+    <div class="card-title"><span class="badge badge-yellow">EXPLÍCITO</span> Sujeto expreso</div>
+    <p style="font-size:13px;color:#b0b0c8;">El sujeto aparece escrito en la oración.</p>
+    <div class="example"><span class="hl-yellow">María</span> estudia mucho.<br><span class="hl-yellow">Los estudiantes</span> aprobaron el examen.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge badge-blue">OMITIDO / TÁCITO</span> Sujeto elíptico</div>
+    <p style="font-size:13px;color:#b0b0c8;">El sujeto no aparece, pero se puede deducir por la desinencia verbal (la terminación del verbo). Se indica entre paréntesis: <strong>(yo)</strong>, <strong>(tú)</strong>, <strong>(nosotros)</strong>…</p>
+    <div class="example">
+      Comemos en casa. → <span class="hl-blue">(Nosotros)</span> comemos en casa.<br>
+      Llegaste tarde. → <span class="hl-blue">(Tú)</span> llegaste tarde.
+    </div>
+    <div class="alert">¡No confundas sujeto omitido con sujeto inexistente! El sujeto omitido SÍ existe, solo está escondido en el verbo.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge badge-red">COMPUESTO</span> Dos sujetos con nexo</div>
+    <p style="font-size:13px;color:#b0b0c8;">Varios núcleos nominales unidos por una conjunción (<em>y, ni, o…</em>). El verbo va en plural.</p>
+    <div class="example">
+      <span class="hl-red">Juan</span> <span style="color:var(--muted)">y</span> <span class="hl-red">María</span> fueron al cine.<br>
+      <span class="hl-red">El gato</span> <span style="color:var(--muted)">y</span> <span class="hl-red">el perro</span> duermen juntos.
+    </div>
+    <p style="font-size:13px;color:#b0b0c8;">Aquí el núcleo del sujeto son <strong>dos palabras</strong>. En el análisis se pone N y N (dos núcleos).</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge badge-green">AGENTE / PACIENTE</span> Según su rol</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4 style="color:var(--accent4)">Sujeto Agente</h4>
+        <p>Realiza la acción. Oraciones en voz activa.</p>
+        <div class="example" style="font-size:11px;margin-top:8px;"><span class="hl-green">Pedro</span> compró el libro.</div>
+      </div>
+      <div class="mini-card">
+        <h4 style="color:var(--accent2)">Sujeto Paciente</h4>
+        <p>Recibe la acción. Oraciones en voz pasiva.</p>
+        <div class="example" style="font-size:11px;margin-top:8px;"><span class="hl-red">El libro</span> fue comprado por Pedro.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">La concordancia es tu mejor aliada. El sujeto SIEMPRE concuerda con el verbo en número (singular/plural) y persona (yo/tú/él…).</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 03 — EL PREDICADO ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 03 —</span>
+    <h2>EL PREDICADO Y LOS TIPOS DE VERBO</h2>
+    <p>Lo que se dice del sujeto. Su núcleo es siempre el verbo.</p>
+  </div>
+
+  <div class="def-box">
+    El <strong>predicado</strong> es todo lo que no es el sujeto. Su núcleo es el verbo. Hay dos grandes tipos de predicado según el tipo de verbo.
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-yellow">PN</span> Predicado Nominal</div>
+      <p style="font-size:13px;color:#b0b0c8;">El verbo es <strong>copulativo</strong>: <em>ser, estar, parecer</em>. Une el sujeto con el atributo. El verbo actúa como un "=" entre el sujeto y el atributo.</p>
+      <div class="example">
+        María <span class="hl-yellow">es</span> muy lista.<br>
+        El cielo <span class="hl-yellow">está</span> nublado.<br>
+        Juan <span class="hl-yellow">parece</span> cansado.
+      </div>
+      <p style="font-size:13px;color:#b0b0c8;margin-top:8px;">Contiene <strong>Atributo (ATR)</strong>: la palabra que caracteriza al sujeto.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">PV</span> Predicado Verbal</div>
+      <p style="font-size:13px;color:#b0b0c8;">El verbo NO es copulativo. Expresa una acción real. El verbo puede ser:</p>
+      <div class="mini-card" style="margin-top:8px;">
+        <h4 style="color:var(--accent3)">Transitivo</h4>
+        <p>Necesita complemento directo (CD). La acción pasa a algo.</p>
+        <div class="example" style="font-size:11px;margin-top:6px;">Pedro come <span class="hl-blue">pizza</span>. (CD)</div>
+      </div>
+      <div class="mini-card" style="margin-top:8px;">
+        <h4 style="color:var(--accent4)">Intransitivo</h4>
+        <p>No lleva CD. La acción no pasa a nadie.</p>
+        <div class="example" style="font-size:11px;margin-top:6px;">María <span class="hl-green">duerme</span>.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Tipos de verbo según su naturaleza</h3>
+  <table>
+    <tr><th>Tipo</th><th>Verbos</th><th>Complemento clave</th><th>Ejemplo</th></tr>
+    <tr><td><strong style="color:var(--accent)">Copulativo</strong></td><td>ser, estar, parecer</td><td>Atributo (ATR)</td><td>Pedro <em>es</em> médico.</td></tr>
+    <tr><td><strong style="color:var(--accent3)">Transitivo</strong></td><td>comprar, ver, comer…</td><td>CD (se puede pronominalizar)</td><td>Veo <em>la tele</em>.</td></tr>
+    <tr><td><strong style="color:var(--accent4)">Intransitivo</strong></td><td>llegar, volar, nacer…</td><td>Sin CD</td><td>El pájaro <em>vuela</em>.</td></tr>
+    <tr><td><strong style="color:var(--accent5)">Reflexivo</strong></td><td>ducharse, peinarse…</td><td>CD/CI reflexivo</td><td>Ana <em>se</em> ducha.</td></tr>
+    <tr><td><strong style="color:var(--accent2)">Recíproco</strong></td><td>abrazarse, saludarse…</td><td>CD/CI recíproco</td><td>Se <em>saludan</em> mutuamente.</td></tr>
+    <tr><td><strong style="color:#f0a040)">Impersonal</strong></td><td>llover, nevar, haber…</td><td>Sin sujeto</td><td><em>Llueve</em> mucho.</td></tr>
+  </table>
+
+  <div class="tip">¿Es copulativo o no? Prueba a sustituir el verbo por "=" : "Pedro = médico". Si tiene sentido → verbo copulativo → predicado nominal.</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 04 — COMPLEMENTOS ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 04 —</span>
+    <h2>LOS COMPLEMENTOS</h2>
+    <p>Las piezas del predicado. Cada una cumple una función diferente.</p>
+  </div>
+
+  <!-- ATRIBUTO -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-yellow">ATR</span> Atributo</div>
+    <p style="font-size:13px;color:#b0b0c8;">Solo aparece en predicados nominales (verbos ser, estar, parecer). Dice cómo es el sujeto.</p>
+    <span class="pregunta">¿Cómo es el sujeto?</span>
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="mini-card">
+        <h4>Prueba de sustitución</h4>
+        <p>Sustituye el ATR por <strong>lo</strong>. Si funciona → es ATR.<br>
+        "Pedro es <em>muy listo</em>" → "Pedro <em>lo</em> es". ✓</p>
+      </div>
+      <div class="mini-card">
+        <h4>Concuerda con el sujeto</h4>
+        <p>El ATR concuerda en género y número con el sujeto.<br>
+        "María es <em>lista</em>" / "Pedro es <em>listo</em>"</p>
+      </div>
+    </div>
+    <div class="example">María <span class="hl-yellow">es</span> [<span class="hl-yellow">muy inteligente</span>] ATR</div>
+  </div>
+
+  <!-- CD -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-blue">CD</span> Complemento Directo</div>
+    <p style="font-size:13px;color:#b0b0c8;">El "objeto" sobre el que recae directamente la acción del verbo.</p>
+    <span class="pregunta">¿Qué + verbo?</span><span class="pregunta">¿A quién + verbo?</span>
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="mini-card">
+        <h4>Prueba infalible: pronominalizar</h4>
+        <p>Sustituye por <strong>lo / la / los / las</strong>. Si encaja → CD.<br>
+        "Compré <em>el libro</em>" → "<em>Lo</em> compré". ✓</p>
+      </div>
+      <div class="mini-card">
+        <h4>Prueba de pasiva</h4>
+        <p>El CD se convierte en sujeto en voz pasiva.<br>
+        "Compré el libro" → "<em>El libro</em> fue comprado". ✓</p>
+      </div>
+    </div>
+    <div class="alert">Si lleva preposición A y es persona, sigue siendo CD: "Veo <em>a María</em>". No confundas con CI.</div>
+    <div class="example">
+      Pedro come [<span class="hl-blue">una manzana</span>] CD<br>
+      Juan llama [<span class="hl-blue">a su madre</span>] CD  (persona con preposición A)
+    </div>
+  </div>
+
+  <!-- CI -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-green">CI</span> Complemento Indirecto</div>
+    <p style="font-size:13px;color:#b0b0c8;">El beneficiario o destinatario de la acción. SIEMPRE lleva preposición A o PARA.</p>
+    <span class="pregunta">¿A quién?</span><span class="pregunta">¿Para quién?</span>
+    <div class="grid-2" style="margin-top:12px;">
+      <div class="mini-card">
+        <h4>Prueba: pronominalizar</h4>
+        <p>Sustituye por <strong>le / les</strong>.<br>
+        "Doy el libro <em>a Ana</em>" → "<em>Le</em> doy el libro". ✓</p>
+      </div>
+      <div class="mini-card">
+        <h4>Preposición A o PARA</h4>
+        <p>Siempre empieza con <em>a</em> o <em>para</em>.<br>Compré flores <em>para mi madre</em> → CI</p>
+      </div>
+    </div>
+    <div class="example">
+      Doy [<span class="hl-green">a María</span>] CI el libro CD<br>
+      Compró flores [<span class="hl-green">para su madre</span>] CI
+    </div>
+  </div>
+
+  <!-- CC -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-red">CC</span> Complemento Circunstancial</div>
+    <p style="font-size:13px;color:#b0b0c8;">Añade información sobre las circunstancias de la acción: dónde, cuándo, cómo, por qué, con quién…</p>
+    <table style="margin-top:12px;">
+      <tr><th>Tipo</th><th>Pregunta</th><th>Ejemplo</th></tr>
+      <tr><td><strong style="color:var(--accent2)">CCL</strong> Lugar</td><td>¿Dónde?</td><td>Estudia <em>en su cuarto</em>.</td></tr>
+      <tr><td><strong style="color:var(--accent3)">CCT</strong> Tiempo</td><td>¿Cuándo?</td><td>Llegó <em>ayer</em>.</td></tr>
+      <tr><td><strong style="color:var(--accent4)">CCM</strong> Modo</td><td>¿Cómo?</td><td>Habla <em>muy rápido</em>.</td></tr>
+      <tr><td><strong style="color:var(--accent5)">CCC</strong> Cantidad</td><td>¿Cuánto?</td><td>Corre <em>mucho</em>.</td></tr>
+      <tr><td><strong style="color:var(--accent)">CCCa</strong> Causa</td><td>¿Por qué?</td><td>Lloraba <em>de alegría</em>.</td></tr>
+      <tr><td><strong style="color:#f0a040">CCFin</strong> Fin</td><td>¿Para qué?</td><td>Estudia <em>para aprobar</em>.</td></tr>
+      <tr><td><strong style="color:#c0f0a0">CCComp</strong> Compañía</td><td>¿Con quién?</td><td>Fue <em>con su padre</em>.</td></tr>
+      <tr><td><strong style="color:#f0c0f0">CCInst</strong> Instrumento</td><td>¿Con qué?</td><td>Escribe <em>con bolígrafo</em>.</td></tr>
+    </table>
+    <div class="tip">Los CC se pueden mover libremente en la frase sin que esta pierda su sentido. Si lo que mueves no cambia nada esencial → es CC.</div>
+  </div>
+
+  <!-- CR -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-purple">CR</span> Complemento de Régimen (Suplemento)</div>
+    <p style="font-size:13px;color:#b0b0c8;">El verbo exige siempre una preposición específica. No es ni CD ni CI. Se puede sustituir por <strong>ello</strong> precedido de preposición.</p>
+    <span class="pregunta">¿Prep + qué?</span>
+    <div class="example">
+      Confiar <em>en</em> alguien → Confío [<span class="hl-purple">en ti</span>] CR<br>
+      Depender <em>de</em> algo → Depende [<span class="hl-purple">de eso</span>] CR
+    </div>
+  </div>
+
+  <!-- CAg -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-red">CAg</span> Complemento Agente</div>
+    <p style="font-size:13px;color:#b0b0c8;">Solo aparece en oraciones pasivas perifrásticas. Es quien realiza la acción en realidad. SIEMPRE lleva preposición <strong>POR</strong>.</p>
+    <span class="pregunta">¿Por quién?</span>
+    <div class="example">
+      El libro fue escrito [<span class="hl-red">por Cervantes</span>] CAg
+    </div>
+  </div>
+
+  <!-- CPred -->
+  <div class="card">
+    <div class="card-title"><span class="badge badge-yellow">CPred</span> Complemento Predicativo</div>
+    <p style="font-size:13px;color:#b0b0c8;">Es como un atributo, pero en un predicado verbal (con verbo no copulativo). Dice algo sobre el sujeto o el CD al mismo tiempo que el verbo expresa acción. Concuerda con el sujeto o con el CD.</p>
+    <div class="example">
+      Llegó [<span class="hl-yellow">cansado</span>] CPred  (concuerda con el sujeto: él)<br>
+      Encontré [la puerta] [<span class="hl-yellow">abierta</span>] CPred  (concuerda con el CD: la puerta)
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 05 — TIPOS DE ORACIONES ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 05 —</span>
+    <h2>TIPOS DE ORACIONES</h2>
+    <p>Las distintas clasificaciones que debes conocer.</p>
+  </div>
+
+  <h3>Según el tipo de predicado</h3>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4 style="color:var(--accent)">Oración Atributiva (copulativa)</h4>
+      <p>Verbo copulativo + atributo. El verbo funciona como "=".</p>
+      <div class="example" style="font-size:12px;margin-top:8px;">Ana <span class="hl-yellow">es</span> profesora.</div>
+    </div>
+    <div class="mini-card">
+      <h4 style="color:var(--accent3)">Oración Predicativa</h4>
+      <p>Verbo no copulativo. Expresa una acción real.</p>
+      <div class="example" style="font-size:12px;margin-top:8px;">Ana <span class="hl-blue">trabaja</span> mucho.</div>
+    </div>
+    <div class="mini-card">
+      <h4 style="color:var(--accent3)">Transitiva</h4>
+      <p>Predicativa con CD.</p>
+      <div class="example" style="font-size:12px;margin-top:8px;">Compró <span class="hl-blue">un coche</span>.</div>
+    </div>
+    <div class="mini-card">
+      <h4 style="color:var(--accent4)">Intransitiva</h4>
+      <p>Predicativa sin CD.</p>
+      <div class="example" style="font-size:12px;margin-top:8px;">María <span class="hl-green">llegó</span>.</div>
+    </div>
+  </div>
+
+  <h3>Según la actitud del hablante</h3>
+  <table>
+    <tr><th>Tipo</th><th>Definición</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Enunciativa afirmativa</strong></td><td>Afirma algo</td><td>Pedro estudia.</td></tr>
+    <tr><td><strong>Enunciativa negativa</strong></td><td>Niega algo</td><td>Pedro no estudia.</td></tr>
+    <tr><td><strong>Interrogativa</strong></td><td>Hace una pregunta</td><td>¿Estudia Pedro?</td></tr>
+    <tr><td><strong>Exclamativa</strong></td><td>Expresa emoción</td><td>¡Qué bien estudia!</td></tr>
+    <tr><td><strong>Imperativa / Exhortativa</strong></td><td>Da una orden</td><td>¡Estudia, Pedro!</td></tr>
+    <tr><td><strong>Dubitativa</strong></td><td>Expresa duda</td><td>Quizás estudie.</td></tr>
+    <tr><td><strong>Desiderativa</strong></td><td>Expresa deseo</td><td>Ojalá estudie.</td></tr>
+  </table>
+
+  <h3>Según el número de verbos (2º ESO)</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-yellow">SIMPLE</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">Un solo verbo conjugado.</p>
+      <div class="example">Pedro <span class="hl-yellow">come</span> pizza.</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">COMPUESTA</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">Dos o más verbos conjugados = dos o más proposiciones.</p>
+      <div class="example">Pedro <span class="hl-yellow">come</span> mientras María <span class="hl-blue">trabaja</span>.</div>
+    </div>
+  </div>
+
+  <h3>Oraciones compuestas: tipos de relación (2º–3º ESO)</h3>
+  <table>
+    <tr><th>Tipo</th><th>Relación</th><th>Nexos</th><th>Ejemplo</th></tr>
+    <tr>
+      <td><strong style="color:var(--accent)">Coordinada</strong></td>
+      <td>Las dos son independientes. Mismo nivel.</td>
+      <td>y, pero, o, ni, sino, pues…</td>
+      <td>Llueve <em>pero</em> salgo.</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--accent3)">Subordinada</strong></td>
+      <td>Una depende de la otra.</td>
+      <td>que, cuando, porque, si…</td>
+      <td>Sé <em>que</em> estudias.</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--accent5)">Yuxtapuesta</strong></td>
+      <td>Unidas solo por puntuación, sin nexo.</td>
+      <td>; , :</td>
+      <td>Llegué, vi, vencí.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 06 — VOZ ACTIVA Y PASIVA ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 06 —</span>
+    <h2>VOZ ACTIVA Y PASIVA</h2>
+    <p>El mismo evento contado desde el que actúa o desde el que recibe.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-yellow">VOZ ACTIVA</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">El sujeto realiza la acción. El sujeto es agente.</p>
+      <div class="def-box" style="margin-top:12px;">
+        <strong>Estructura:</strong><br>
+        [Sujeto agente] + [verbo] + [CD]
+      </div>
+      <div class="example">
+        <span class="hl-yellow">El chef</span> preparó <span class="hl-blue">el menú</span>.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-red">VOZ PASIVA PERIFRÁSTICA</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">El sujeto recibe la acción. Verbo: <strong>SER + participio</strong>. El que hacía la acción pasa a ser CAg (con POR).</p>
+      <div class="def-box red" style="margin-top:12px;">
+        <strong>Estructura:</strong><br>
+        [Sujeto paciente] + [ser + participio] + [por + CAg]
+      </div>
+      <div class="example">
+        <span class="hl-red">El menú</span> fue preparado <span class="hl-yellow">por el chef</span>.
+      </div>
+    </div>
+  </div>
+
+  <h3>Cómo transformar activa → pasiva</h3>
+  <div class="analysis">
+    <div class="frase">ACTIVA: El director entregó los premios.</div>
+    <div class="steps" style="margin:0;">
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body"><strong>El CD pasa a ser el sujeto paciente</strong><p>"los premios" → nuevo sujeto</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body"><strong>El verbo se convierte en SER + participio</strong><p>"entregó" → "fueron entregados" (concuerda con "los premios")</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body"><strong>El sujeto activo pasa a CAg con POR</strong><p>"el director" → "por el director"</p></div>
+      </div>
+    </div>
+    <div class="example" style="margin-top:12px;font-size:15px;">
+      PASIVA: <span class="hl-red">Los premios</span> fueron entregados <span class="hl-yellow">por el director</span>.
+    </div>
+  </div>
+
+  <div class="alert">El participio en la voz pasiva perifrástica concuerda en género y número con el sujeto paciente. "Los premios fueron entregad<strong>os</strong>" / "La carta fue entregad<strong>a</strong>".</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 07 — IMPERSONALES ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 07 —</span>
+    <h2>ORACIONES IMPERSONALES</h2>
+    <p>Oraciones sin sujeto. Ni explícito ni omitido. El verbo no se refiere a nadie.</p>
+  </div>
+
+  <div class="def-box">
+    En las <strong>oraciones impersonales</strong> NO hay sujeto. Ni explícito, ni omitido. El verbo siempre va en <strong>3ª persona del singular</strong> y no puede identificar a quién realiza la acción.
+  </div>
+  <div class="alert">NO es lo mismo que sujeto omitido. En "como pizza" el sujeto (yo) está omitido pero existe. En "llueve" NO HAY sujeto.</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">TIPO 1</span> Fenómenos meteorológicos</div>
+      <p style="font-size:13px;color:#b0b0c8;">Verbos que expresan fenómenos naturales: <em>llover, nevar, helar, tronar, granizar, amanecer, anochecer…</em></p>
+      <div class="example">
+        Llueve mucho.<br>
+        Ayer nevó en la sierra.<br>
+        Amanece en la playa.
+      </div>
+      <div class="tip" style="margin-top:8px;">Uso metafórico = NO impersonal: "Llovieron críticas" (<em>críticas</em> es el sujeto).</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-yellow">TIPO 2</span> Hacer, Ser, Estar + tiempo/clima</div>
+      <p style="font-size:13px;color:#b0b0c8;">Cuando <em>hacer, ser, estar</em> indican tiempo o clima, son impersonales.</p>
+      <div class="example">
+        Hace <span class="hl-yellow">mucho frío</span>. (CD)<br>
+        Es <span class="hl-yellow">muy tarde</span>. (ATR)<br>
+        Está <span class="hl-yellow">nublado</span>. (ATR)<br>
+        Es <span class="hl-yellow">verano</span>. (ATR)
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-green">TIPO 3</span> HABER impersonal</div>
+      <p style="font-size:13px;color:#b0b0c8;">HABER es impersonal cuando NO es auxiliar (no va + participio). Solo 3ª pers. singular. Lo que parece el "sujeto" es en realidad el <strong>CD</strong>.</p>
+      <div class="example">
+        Hay <span class="hl-green">un gato</span>. CD<br>
+        Había <span class="hl-green">muchos coches</span>. CD<br>
+        Hubo <span class="hl-green">varios accidentes</span>. CD
+      </div>
+      <div class="alert" style="font-size:12px;">"Habían muchos coches" → INCORRECTO. HABER impersonal no tiene sujeto, no concuerda. Siempre singular.</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-red">TIPO 4</span> SE impersonal</div>
+      <p style="font-size:13px;color:#b0b0c8;">El SE elimina la posibilidad de sujeto. Se analiza como <strong>MI (Marca de Impersonalidad)</strong>. Siempre 3ª persona singular. Generaliza (equivale a "la gente", "uno").</p>
+      <div class="example">
+        <span class="hl-red">Se</span> trabaja mucho aquí. MI<br>
+        <span class="hl-red">Se</span> vive bien en este pueblo. MI
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 08 — LOS 7 VALORES DE SE ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 08 —</span>
+    <h2>LOS 7 VALORES DEL SE</h2>
+    <p>La palabra más traicionera de la sintaxis española. Aprende a distinguirlos.</p>
+  </div>
+
+  <table>
+    <tr><th>#</th><th>Valor</th><th>Análisis</th><th>Clave para identificarlo</th><th>Ejemplo</th></tr>
+    <tr>
+      <td><span style="color:var(--accent);font-weight:800;">1</span></td>
+      <td><strong>Variante de LE</strong></td>
+      <td>CI → núcleo de GN</td>
+      <td>Hay CD y CI pronominalizados a la vez. El LE se vuelve SE.</td>
+      <td>Álvaro <em>se la</em> escribió. (se=CI, la=CD)</td>
+    </tr>
+    <tr>
+      <td><span style="color:var(--accent3);font-weight:800;">2</span></td>
+      <td><strong>Impersonal</strong></td>
+      <td>MI (Marca de Impersonalidad)</td>
+      <td>No hay sujeto. 3ª pers. sing. Se puede sustituir por "la gente/uno".</td>
+      <td><em>Se</em> vive bien aquí.</td>
+    </tr>
+    <tr>
+      <td><span style="color:var(--accent4);font-weight:800;">3</span></td>
+      <td><strong>Reflexivo</strong></td>
+      <td>CD o CI</td>
+      <td>Sujeto se hace la acción a sí mismo. Añade "a sí mismo". CD si no hay otro CD; CI si ya hay CD.</td>
+      <td>Juan <em>se</em> lava las manos. (CI)</td>
+    </tr>
+    <tr>
+      <td><span style="color:var(--accent5);font-weight:800;">4</span></td>
+      <td><strong>Recíproco</strong></td>
+      <td>CD o CI</td>
+      <td>Sujeto plural, acción mutua. Añade "mutuamente/entre sí".</td>
+      <td>Juan y Ana <em>se</em> quieren. (CD)</td>
+    </tr>
+    <tr>
+      <td><span style="color:var(--accent2);font-weight:800;">5</span></td>
+      <td><strong>Pronominal</strong></td>
+      <td>Parte del núcleo verbal</td>
+      <td>El verbo no existe sin ese pronombre: quejarse, marcharse, arrepentirse… El SE es parte del verbo.</td>
+      <td>Juan <em>se</em> arrepintió.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#f0a040;font-weight:800;">6</span></td>
+      <td><strong>Pasiva refleja</strong></td>
+      <td>Parte del núcleo verbal (pasivo)</td>
+      <td>Hay sujeto paciente que concuerda con el verbo. Se puede transformar en pasiva perifrástica.</td>
+      <td><em>Se venden</em> pisos. (pisos=suj.pac.)</td>
+    </tr>
+    <tr>
+      <td><span style="color:var(--muted);font-weight:800;">7</span></td>
+      <td><strong>Dativo ético</strong></td>
+      <td>D.E. (no se analiza sintácticamente)</td>
+      <td>Uso enfático. Si lo quitas, la frase sigue igual de correcta. Expresa asombro/implicación.</td>
+      <td>Mi abuela <em>se</em> leyó el libro entero.</td>
+    </tr>
+  </table>
+
+  <h3>¿Pasiva refleja o impersonal? La clave está en la concordancia</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-red">PASIVA REFLEJA</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">El "objeto" es en realidad el sujeto paciente. El verbo concuerda con él.</p>
+      <div class="example">
+        Se vende <span class="hl-red">casa</span>. (sing)<br>
+        Se venden <span class="hl-red">casas</span>. (plural)<br>
+        ↑ El verbo cambia con el sustantivo
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">SE IMPERSONAL</span></div>
+      <p style="font-size:13px;color:#b0b0c8;">No hay sujeto. El verbo siempre en 3ª pers. singular. No concuerda con nada.</p>
+      <div class="example">
+        Se busca <span class="hl-blue">a los traductores</span>. (CD con A)<br>
+        Se come bien aquí.<br>
+        ↑ El verbo NO cambia
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">Si el sustantivo lleva preposición A → impersonal (CD) / Si el sustantivo no lleva preposición y el verbo concuerda con él → pasiva refleja (sujeto paciente).</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 09 — PERÍFRASIS VERBALES ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 09 —</span>
+    <h2>PERÍFRASIS VERBALES</h2>
+    <p>Cuando dos verbos funcionan como uno solo.</p>
+  </div>
+
+  <div class="def-box">
+    Una <strong>perífrasis verbal</strong> es la unión de un <strong>verbo auxiliar</strong> (conjugado) + un <strong>verbo en forma no personal</strong> (infinitivo, gerundio o participio), formando juntos el núcleo verbal. Los dos verbos actúan como uno solo.
+  </div>
+
+  <div class="def-box blue">
+    <strong>Formas no personales del verbo:</strong><br>
+    • Infinitivo: comer, correr, vivir (termina en -ar, -er, -ir)<br>
+    • Gerundio: comiendo, corriendo, viviendo (termina en -ando, -iendo)<br>
+    • Participio: comido, corrido, vivido (termina en -ado, -ido, -to, -so, -cho)
+  </div>
+
+  <h3>Tipos de perífrasis</h3>
+  <div class="grid-3">
+    <div class="mini-card">
+      <h4 style="color:var(--accent)">De Infinitivo</h4>
+      <ul>
+        <li>IR A + inf. → <em>Voy a comer</em></li>
+        <li>DEBER + inf. → <em>Debes estudiar</em></li>
+        <li>TENER QUE + inf. → <em>Tienes que ir</em></li>
+        <li>HAY QUE + inf. → <em>Hay que trabajar</em></li>
+        <li>PODER + inf. → <em>Puede venir</em></li>
+        <li>QUERER + inf. → <em>Quiero salir</em></li>
+        <li>EMPEZAR A + inf. → <em>Empecé a correr</em></li>
+        <li>VOLVER A + inf. → <em>Volvió a llegar</em></li>
+        <li>DEJAR DE + inf. → <em>Dejó de fumar</em></li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4 style="color:var(--accent3)">De Gerundio</h4>
+      <ul>
+        <li>ESTAR + ger. → <em>Estoy comiendo</em></li>
+        <li>SEGUIR + ger. → <em>Sigue lloviendo</em></li>
+        <li>LLEVAR + ger. → <em>Llevo esperando</em></li>
+        <li>ANDAR + ger. → <em>Anda diciendo…</em></li>
+        <li>IR + ger. → <em>Va mejorando</em></li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4 style="color:var(--accent4)">De Participio</h4>
+      <ul>
+        <li>HABER + part. → <em>He comido</em> (verbos compuestos)</li>
+        <li>TENER + part. → <em>Tengo hecho el trabajo</em></li>
+        <li>LLEVAR + part. → <em>Lleva escritas 3 páginas</em></li>
+        <li>QUEDAR + part. → <em>Quedó destrozado</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert">¡CUIDADO! No toda combinación de verbos es perífrasis. En "Quiero que vengas" hay dos verbos pero NO son perífrasis (hay dos oraciones distintas). En perífrasis, los dos verbos forman UNA SOLA unidad de significado.</div>
+
+  <h3>¿Cómo identificar una perífrasis?</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body"><strong>¿Hay verbo auxiliar + infinitivo/gerundio/participio?</strong><p>Si no, no es perífrasis.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body"><strong>¿Pierden su significado original?</strong><p>"Voy a comer" — el "voy" no indica desplazamiento. El significado es futuro próximo.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body"><strong>¿Forman un solo predicado?</strong><p>Si ambos verbos juntos son el núcleo del predicado → es perífrasis.</p></div>
+    </div>
+  </div>
+
+  <div class="example">
+    Estoy <span class="hl-blue">estudiando</span> mucho. → [Estoy estudiando] = núcleo verbal (perífrasis de gerundio)<br>
+    Tengo que <span class="hl-green">salir</span> ahora. → [Tengo que salir] = núcleo verbal (perífrasis de infinitivo)
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ════════════════ 10 — MÉTODO EXAMEN ════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="section-num">— 10 —</span>
+    <h2>EL MÉTODO DETECTIVE</h2>
+    <p>Cómo afrontar un análisis sintáctico en un examen sin equivocarte. Paso a paso.</p>
+  </div>
+
+  <div class="def-box">
+    Antes de escribir nada, <strong>escribe en tu hoja el glosario de emergencia</strong> (ver más abajo). Luego sigue el orden de los pasos. Nunca saltes pasos.
+  </div>
+
+  <h3>GLOSARIO DE EMERGENCIA (escríbelo en el examen)</h3>
+  <div class="analysis" style="padding:24px;">
+    <div class="grid-3" style="margin:0;">
+      <div>
+        <p style="font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">SUJETO</p>
+        <p style="font-size:12px;">→ ¿Quién? + concordancia verbo<br>Explícito / Omitido / Compuesto</p>
+      </div>
+      <div>
+        <p style="font-size:11px;color:var(--accent3);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">PREDICADO</p>
+        <p style="font-size:12px;">Nominal (ser/estar/parecer) → ATR<br>Verbal → CD / CI / CC / CR</p>
+      </div>
+      <div>
+        <p style="font-size:11px;color:var(--accent4);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">COMPLEMENTOS</p>
+        <p style="font-size:12px;">CD → lo/la ✓<br>CI → le/les ✓ (A/PARA)<br>CC → ¿dónde/cuándo/cómo?<br>CAg → POR (solo pasiva)<br>ATR → lo (copulat.)</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>LOS 8 PASOS DEL ANÁLISIS</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Localiza el VERBO (núcleo del predicado)</strong>
+        <p>Es la palabra que tiene desinencia temporal (conjugada). Subráyalo. Si hay perífrasis, subraya las dos partes. Ponle "N" debajo dentro del SV.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Determina el tipo de verbo</strong>
+        <p>¿Es ser/estar/parecer? → predicado nominal → busca ATR. ¿No? → predicado verbal → busca CD, CI, CC, CR.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Busca el SUJETO</strong>
+        <p>Cambia el número del verbo. Lo que cambia = sujeto. ¿No cambia nada? → impersonal (sin sujeto). ¿Está escondido en el verbo? → sujeto omitido entre paréntesis.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Busca el CD</strong>
+        <p>Pregunta: ¿qué + verbo? / ¿a quién + verbo? Prueba con lo/la. Solo en predicados verbales transitivos.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Busca el CI</strong>
+        <p>Pregunta: ¿a quién (beneficia)? / ¿para quién? Prueba con le/les. Lleva preposición A o PARA.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Busca los CC</strong>
+        <p>Lo que queda después de identificar CD y CI suele ser CC. Pregunta: ¿dónde? ¿cuándo? ¿cómo? ¿por qué? ¿con quién? Añade el tipo: CCL, CCT, CCM…</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>¿Hay SE? → Identifica qué tipo es</strong>
+        <p>1. ¿Hay CD y CI pronominalizados? → Variante de LE. 2. ¿No hay sujeto, 3ª sing.? → MI. 3. ¿Acción del sujeto sobre sí mismo? → Reflexivo. 4. ¿Sujeto plural, acción mutua? → Recíproco. 5. ¿Verbo no existe sin él? → Pronominal. 6. ¿Sujeto paciente concuerda? → Pasiva refleja. 7. ¿Énfasis, lo puedes quitar? → Dativo ético.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Analiza los sintagmas internamente</strong>
+        <p>Dentro del SN: Det + (Adj) + N + (SAdj/SPrep). Dentro del SPrep: Enlace (prep) + SN. Ponle a cada parte su función (Det, N, Enlace, TDN…).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>EJEMPLO DE ANÁLISIS COMPLETO</h3>
+  <div class="analysis">
+    <div class="frase">"Mi hermana mayor le regaló unas flores a su abuela ayer."</div>
+    <table class="analysis-table">
+      <tr>
+        <th>Palabra(s)</th>
+        <th>Función en la oración</th>
+        <th>Función interna</th>
+      </tr>
+      <tr>
+        <td class="word">Mi hermana mayor</td>
+        <td class="func">SUJETO (SN)</td>
+        <td class="morph">Mi=Det / hermana=N / mayor=Adj</td>
+      </tr>
+      <tr>
+        <td class="word">le</td>
+        <td class="func">CI (pronombre)</td>
+        <td class="morph">N del GN</td>
+      </tr>
+      <tr>
+        <td class="word">regaló</td>
+        <td class="func">N del SV (predicado verbal)</td>
+        <td class="morph">Verbo transitivo</td>
+      </tr>
+      <tr>
+        <td class="word">unas flores</td>
+        <td class="func">CD (SN)</td>
+        <td class="morph">unas=Det / flores=N</td>
+      </tr>
+      <tr>
+        <td class="word">a su abuela</td>
+        <td class="func">CI (SPrep)</td>
+        <td class="morph">a=Enlace / su abuela=SN (su=Det / abuela=N)</td>
+      </tr>
+      <tr>
+        <td class="word">ayer</td>
+        <td class="func">CCT (SAdv)</td>
+        <td class="morph">N del SAdv</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>PREGUNTAS TRAMPA Y CÓMO EVITARLAS</h3>
+  <table>
+    <tr><th>Trampa</th><th>Ejemplo</th><th>Solución</th></tr>
+    <tr>
+      <td>CD con preposición A</td>
+      <td>"Veo <em>a María</em>"</td>
+      <td>Si sustituyes por "la" → CD, no CI. "La veo". ✓</td>
+    </tr>
+    <tr>
+      <td>HABER impersonal: creer que "coches" es sujeto</td>
+      <td>"Había <em>coches</em>"</td>
+      <td>HABER impersonal → "coches" es CD. Nunca sujeto.</td>
+    </tr>
+    <tr>
+      <td>Confundir ATR con CPred</td>
+      <td>"Llegó <em>cansado</em>"</td>
+      <td>Verbo no copulativo → es CPred, no ATR.</td>
+    </tr>
+    <tr>
+      <td>SE pasiva refleja vs. SE impersonal</td>
+      <td>"Se venden casas" / "Se vende bien"</td>
+      <td>¿Concuerda el verbo con el sustantivo? Sí → pasiva refleja. No → impersonal.</td>
+    </tr>
+    <tr>
+      <td>Sujeto omitido vs. impersonal</td>
+      <td>"Como pizza" / "Llueve"</td>
+      <td>¿Puedes recuperar el sujeto del verbo? "yo" como → omitido. "Llueve" → nadie → impersonal.</td>
+    </tr>
+    <tr>
+      <td>Período verbal vs. verbo compuesto</td>
+      <td>"Estoy estudiando" / "He comido"</td>
+      <td>HABER + participio = verbo compuesto (auxiliar normal). ESTAR/IR/TENER + gerundio/inf = perífrasis.</td>
+    </tr>
+  </table>
+
+  <div class="def-box" style="margin-top:30px;font-size:15px;text-align:center;padding:24px;">
+    <strong>REGLA DE ORO:</strong><br>
+    Nunca analices una oración de izquierda a derecha palabra a palabra.<br>
+    Siempre: <span style="color:var(--accent)">1. VERBO</span> → <span style="color:var(--accent3)">2. SUJETO</span> → <span style="color:var(--accent4)">3. CD</span> → <span style="color:var(--accent5)">4. CI</span> → <span style="color:var(--accent2)">5. CC</span>
+  </div>
+</div>
+
+</body>
+</html>
